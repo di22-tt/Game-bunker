@@ -681,7 +681,7 @@ public class RoundOneEventScreen : NetworkBehaviour
                 ? "Голос принят"
                 : localSubmitted
                     ? "Отправка голоса…"
-                    : "Выбор варианта";
+                    : "Голосование: выберите вариант";
 
         topStatusBar.SetStatus(status + (localDeadline == NoVotingDeadline
             ? " · Без таймера" : $" · {seconds} сек."));
@@ -1639,6 +1639,7 @@ public class RoundOneEventScreen : NetworkBehaviour
 
         RefreshVotingUI();
         RefreshTopStatus();
+        GetComponent<BunkerChatFeed>()?.ShowEventVoting();
     }
 
     [Rpc(SendTo.ClientsAndHost)]

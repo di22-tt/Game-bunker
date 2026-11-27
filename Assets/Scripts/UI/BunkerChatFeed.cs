@@ -493,6 +493,17 @@ public sealed class BunkerChatFeed : NetworkBehaviour
         TrackCreatedFeedText(entry);
     }
 
+    public void ShowEventVoting()
+    {
+        if (!IsSpawned || !IsClient || feedContent == null ||
+            eventFeedEntry == null || eventFeedEntry.parent != feedContent ||
+            !eventFeedEntry.gameObject.activeInHierarchy)
+            return;
+
+        eventFeedEntry.SetAsLastSibling();
+        StartAnchorScroll(eventFeedEntry as RectTransform);
+    }
+
     public void ArchiveCompletedEvent(int week)
     {
         if (!IsSpawned || !IsClient || feedContent == null ||
