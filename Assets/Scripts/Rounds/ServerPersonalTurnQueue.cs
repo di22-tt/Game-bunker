@@ -1,0 +1,850 @@
+// PERSONAL-TURN-05 r3 — пропуск запрещён, статус в верхней панели
+using System;
+using System.Collections.Generic;
+using TMPro;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(BunkerSession))]
+[RequireComponent(typeof(LobbyParticipantRegistry))]
+[RequireComponent(typeof(ServerInventoryController))]
+[RequireComponent(typeof(RoundOneEventScreen))]
+[RequireComponent(typeof(ServerCardDealer))]
+public class ServerPersonalTurnQueue : NetworkBehaviour
+{
+    private const double PersonalTurnSeconds = 50.0;
+    private const float BotDelayMinSeconds = 1f;
+    private const float BotDelayMaxSeconds = 5f;
+
+    [Header("Personal actions UI")]
+    [SerializeField] private GameObject personalActionsPanel;
+    [SerializeField] private TMP_Text personalTurnText;
+
+    [Header("Top status bar")]
+    [SerializeField] private TopStatusBar topStatusBar;
+
+    [Header("Legacy — hidden, no skip action")]
+    [SerializeField] private Button skipTurnButton;
+
+    private BunkerSession session;
+    private LobbyParticipantRegistry registry;
+    private ServerInventoryController inventories;
+    private RoundOneEventScreen screen;
+    private ServerCardDealer dealer;
+    private BunkerInventoryModel model;
+    private BunkerHealthModel health;
+
+    private readonly List<int> order = new();
+    private readonly ServerTurnGate turnGate = new();
+
+    private int cursor;
+    private int generation;
+    private int localGeneration;
+    private int localParticipant;
+    private bool attempted;
+    private bool running;
+    private bool localActive;
+    private ulong localOwner;
+    private double localDeadline;
+    private double serverDeadline;
+    private bool waitingForBot;
+    private double botActionAt;
+    private bool localRevealPending;
+    private int localPendingGeneration;
+
+    public event Action<bool, string> LocalRevealResult;
+
+    public bool ServerFinished { get; private set; }
+
+    public ServerTurnGate ServerTradeService =>
+        IsSpawned && IsServer && running ? turnGate : null;
+
+    public bool CanRequestLocalReveal =>
+        IsSpawned &&
+        IsClient &&
+        localActive &&
+        !localRevealPending &&
+        session != null &&
+        session.Phase == BunkerPhase.RoundOneEvent &&
+        NetworkManager.LocalClientId == localOwner &&
+        NetworkManager.ServerTime.Time < localDeadline;
+
+    public bool IsLocalRevealPending => localRevealPending;
+
+    public bool IsLocalTurnVisible => localActive;
+
+    private bool Configured =>
+        personalActionsPanel != null &&
+        personalTurnText != null;
+
+    private void Awake()
+    {
+        session = GetComponent<BunkerSession>();
+        registry = GetComponent<LobbyParticipantRegistry>();
+        inventories = GetComponent<ServerInventoryController>();
+        screen = GetComponent<RoundOneEventScreen>();
+        dealer = GetComponent<ServerCardDealer>();
+
+        HideLegacySkip();
+        HideLocal();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        attempted = false;
+        running = false;
+        ServerFinished = false;
+        cursor = 0;
+        generation = 0;
+        localGeneration = 0;
+        localRevealPending = false;
+        localPendingGeneration = 0;
+        order.Clear();
+        model = null;
+        health = null;
+        turnGate.Close();
+        waitingForBot = false;
+        botActionAt = 0;
+
+        HideLegacySkip();
+        HideLocal();
+
+        if (!Configured)
+        {
+            Debug.LogError(
+                "ServerPersonalTurnQueue: назначьте " +
+                "Personal Actions Panel и Personal Turn Text.",
+                this);
+        }
+    }
+
+    private void Update()
+    {
+        if (!IsSpawned)
+            return;
+
+        if (IsServer)
+        {
+            try
+            {
+                if (!attempted &&
+                    screen.ServerEventReady &&
+                    inventories.IsServerInventoryReady &&
+                    session.Phase == BunkerPhase.RoundOneEvent &&
+                    screen.ServerWeekOpeningConfirmed)
+                {
+                    attempted = true;
+                    StartQueue();
+                }
+
+                if (running)
+                    ServerTick();
+            }
+            catch (Exception exception)
+            {
+                running = false;
+                turnGate.Close();
+
+                Debug.LogError(
+                    "Личные ходы остановлены:\n" + exception.Message,
+                    this);
+
+                QueueErrorRpc();
+            }
+        }
+
+        if (IsClient && localActive && Configured)
+        {
+            int seconds = session.PlayerTimersEnabled ? Math.Max(
+                0,
+                (int)Math.Ceiling(
+                    localDeadline - NetworkManager.ServerTime.Time)) : 0;
+
+            bool own = NetworkManager.LocalClientId == localOwner;
+
+            if (!session.PlayerTimersEnabled)
+            {
+                string status = own ? "Ваш ход" : $"Ход персонажа #{localParticipant}";
+                personalTurnText.text = status + (own
+                    ? "\nВыберите скрытую карту и нажмите её ещё раз."
+                    : "\nОжидаем раскрытие карты.");
+                if (topStatusBar != null)
+                    topStatusBar.SetStatus(status);
+                return;
+            }
+
+            personalTurnText.text =
+                (own
+                    ? $"Ваш ход · {seconds} сек.\n" +
+                      "Выберите скрытую карту и нажмите её ещё раз. " +
+                      "По тайм-ауту карта выберется автоматически."
+                    : $"Ход персонажа #{localParticipant} · " +
+                      $"{seconds} сек.\nОжидаем раскрытие карты.");
+
+            if (topStatusBar != null)
+            {
+                topStatusBar.SetStatus(
+                    own
+                        ? $"Ваш ход · {seconds} сек."
+                        : $"Ход персонажа #{localParticipant} · {seconds} сек.");
+            }
+        }
+    }
+
+    private void StartQueue()
+    {
+        if (!inventories.TryGetServerModel(out model))
+            throw new InvalidOperationException("Инвентарь не готов.");
+
+        if (!inventories.TryGetServerHealthModel(out health))
+            throw new InvalidOperationException(
+                "Модель здоровья не готова.");
+
+        if (!registry.TryGetServerSnapshot(out var records) ||
+            records.Length != LobbyParticipantRegistry.TotalParticipants)
+        {
+            throw new InvalidOperationException(
+                "Нужны шесть персонажей.");
+        }
+
+        order.Clear();
+
+        foreach (var participant in records)
+            order.Add(participant.ParticipantId);
+
+        // FLOW-02: перемешиваем очередь один раз при старте каждой недели.
+        // Алгоритм Фишера — Йетса: каждый участник встречается ровно один раз.
+        // Перемешивание выполняется только сервером; текущую неделю
+        // порядок больше не меняется.
+        for (int index = order.Count - 1; index > 0; index--)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, index + 1);
+            (order[index], order[randomIndex]) =
+                (order[randomIndex], order[index]);
+        }
+
+        running = true;
+        cursor = 0;
+
+        Debug.Log(
+            "Личные ходы начаты. Порядок: " +
+            string.Join(", ", order),
+            this);
+
+        AdvanceQueue();
+    }
+
+    private void ServerTick()
+    {
+        if (!turnGate.IsTurnOpen)
+            return;
+
+        int participantId = turnGate.TurnOwnerId;
+
+        if (!CanAct(participantId))
+        {
+            CloseTurn();
+            AdvanceQueue();
+            return;
+        }
+
+        if (model.HasSpentAction(participantId))
+        {
+            dealer.ServerRefreshCardViews();
+            CloseTurn();
+            AdvanceQueue();
+            return;
+        }
+
+        if (waitingForBot)
+        {
+            if (NetworkManager.ServerTime.Time < botActionAt)
+                return;
+
+            waitingForBot = false;
+            PerformBotAction(participantId);
+            dealer.ServerRefreshCardViews();
+            CloseTurn();
+            AdvanceQueue();
+            return;
+        }
+
+        if (NetworkManager.ServerTime.Time >= serverDeadline)
+        {
+            AutoReveal(participantId);
+            dealer.ServerRefreshCardViews();
+            CloseTurn();
+            AdvanceQueue();
+        }
+    }
+
+    private void AdvanceQueue()
+    {
+        turnGate.Close();
+
+        while (cursor < order.Count)
+        {
+            int participantId = order[cursor++];
+
+            if (model.HasSpentAction(participantId) ||
+                !CanAct(participantId))
+            {
+                continue;
+            }
+
+            if (!registry.TryGetServerSnapshot(out var records))
+                throw new InvalidOperationException("Нет состава.");
+
+            LobbyParticipantRegistry.ParticipantRecord record = null;
+
+            foreach (var participant in records)
+            {
+                if (participant.ParticipantId == participantId)
+                {
+                    record = participant;
+                    break;
+                }
+            }
+
+            if (record == null)
+                continue;
+
+            if (record.Kind ==
+                LobbyParticipantRegistry.ParticipantKind.Bot)
+            {
+                generation++;
+                turnGate.Open(participantId);
+
+                // Не раскрываем карту мгновенно: решение бота
+                // выполняется сервером через 1–5 секунд.
+                waitingForBot = true;
+                botActionAt = NetworkManager.ServerTime.Time +
+                    UnityEngine.Random.Range(
+                        BotDelayMinSeconds, BotDelayMaxSeconds);
+                serverDeadline = botActionAt + 1.0;
+                return;
+            }
+
+            OpenTurn(participantId, record.OwnerClientId.Value);
+            return;
+        }
+
+        running = false;
+        ServerFinished = true;
+        FinishQueueRpc();
+
+        if (!screen.StartVotingFromServer())
+        {
+            Debug.LogError(
+                "Очередь завершена, но голосование не запущено.",
+                this);
+        }
+    }
+
+    private void OpenTurn(int participantId, ulong ownerClientId)
+    {
+        generation++;
+        turnGate.Open(participantId);
+
+        serverDeadline =
+            session.PlayerTimersEnabled
+                ? NetworkManager.ServerTime.Time + PersonalTurnSeconds
+                : double.PositiveInfinity;
+
+        ShowTurnRpc(
+            participantId,
+            ownerClientId,
+            serverDeadline,
+            generation);
+    }
+
+    private void CloseTurn()
+    {
+        waitingForBot = false;
+        botActionAt = 0;
+        turnGate.Close();
+    }
+
+    private bool CanAct(int participantId)
+    {
+        if (!IsSpawned ||
+            !IsServer ||
+            !running ||
+            session.Phase != BunkerPhase.RoundOneEvent ||
+            ServerFinished ||
+            model == null ||
+            health == null ||
+            !health.IsAlive(participantId))
+        {
+            return false;
+        }
+
+        var exile = GetComponent<ServerExileVoteController>();
+        if (exile != null && exile.ServerIsExiled(participantId))
+            return false;
+
+        if (!registry.TryGetServerSnapshot(out var records))
+            return false;
+
+        foreach (var participant in records)
+        {
+            if (participant.ParticipantId != participantId)
+                continue;
+
+            if (participant.Kind ==
+                LobbyParticipantRegistry.ParticipantKind.Bot)
+            {
+                return true;
+            }
+
+            return participant.IsConnected &&
+                participant.OwnerClientId.HasValue &&
+                NetworkManager.ConnectedClients.ContainsKey(
+                    participant.OwnerClientId.Value);
+        }
+
+        return false;
+    }
+
+    private void PerformBotAction(int participantId)
+    {
+        if (!CanAct(participantId))
+        {
+            Debug.LogWarning(
+                $"Бот #{participantId}: действие недоступно.",
+                this);
+            return;
+        }
+
+        if (health.TryGetHealth(participantId, out int hp) && hp <= 8)
+        {
+            for (int slot = 0;
+                 slot < BunkerInventoryModel.SlotCount;
+                 slot++)
+            {
+                if (!model.TryGetItem(
+                        participantId, slot, out var item) ||
+                    item == null ||
+                    item.IsPublic ||
+                    !item.IsHealing)
+                {
+                    continue;
+                }
+
+                if (dealer.TryRevealServerCard(
+                        participantId, 6 + slot, out string healingReason))
+                {
+                    Debug.Log(
+                        $"Бот #{participantId}: использовал лечебную карту " +
+                        $"{item.Title} (HP было {hp}).",
+                        this);
+                    return;
+                }
+
+                Debug.LogWarning(
+                    $"Бот #{participantId}: лечение отклонено. {healingReason}",
+                    this);
+            }
+        }
+
+        if (!dealer.TryGetRevealOptions(
+                participantId, out int[] codes, out _))
+        {
+            throw new InvalidOperationException(
+                "Не удалось получить допустимые действия бота.");
+        }
+
+        var characteristics = new List<int>();
+
+        foreach (int code in codes)
+        {
+            if (code >= 0 && code < 6)
+                characteristics.Add(code);
+        }
+
+        if (characteristics.Count > 0)
+        {
+            int code = characteristics[
+                UnityEngine.Random.Range(0, characteristics.Count)];
+
+            if (!dealer.TryRevealServerCard(
+                    participantId, code, out string revealReason))
+            {
+                throw new InvalidOperationException(
+                    "Действие бота отклонено: " + revealReason);
+            }
+
+            Debug.Log(
+                $"Бот #{participantId}: раскрыл характеристику, код {code}.",
+                this);
+
+            return;
+        }
+
+        RevealFromAvailableOrFinish(participantId, codes);
+    }
+
+    private void AutoReveal(int participantId)
+    {
+        if (!CanAct(participantId))
+            return;
+
+        if (!dealer.TryGetRevealOptions(
+                participantId, out int[] codes, out _))
+        {
+            throw new InvalidOperationException(
+                "Не удалось получить карты для тайм-аута.");
+        }
+
+        RevealFromAvailableOrFinish(participantId, codes);
+    }
+
+    private void RevealFromAvailableOrFinish(
+        int participantId,
+        int[] codes)
+    {
+        if (codes.Length == 0)
+        {
+            model.TrySpendAction(participantId, out _);
+
+            Debug.Log(
+                $"Бот #{participantId}: нет доступных раскрытий, " +
+                "действие потрачено.",
+                this);
+
+            return;
+        }
+
+        int selected = codes[
+            UnityEngine.Random.Range(0, codes.Length)];
+
+        if (!dealer.TryRevealServerCard(
+                participantId, selected, out string reason))
+        {
+            throw new InvalidOperationException(
+                "Автоматическое раскрытие отклонено: " + reason);
+        }
+
+        Debug.Log(
+            $"Бот #{participantId}: автоматическое раскрытие, " +
+            $"код {selected}.",
+            this);
+    }
+
+    public void RequestRevealCard(
+        int selectionCode,
+        string expectedInstanceId)
+    {
+        if (!CanRequestLocalReveal ||
+            selectionCode < 0 ||
+            selectionCode > 7)
+        {
+            return;
+        }
+
+        localRevealPending = true;
+        localPendingGeneration = localGeneration;
+
+        RevealCardRpc(
+            localGeneration,
+            selectionCode,
+            expectedInstanceId ?? "");
+    }
+
+    [Rpc(
+        SendTo.Server,
+        InvokePermission = RpcInvokePermission.Everyone)]
+    private void RevealCardRpc(
+        int requestedGeneration,
+        int selectionCode,
+        string expectedInstanceId,
+        RpcParams rpcParams = default)
+    {
+        ulong sender = rpcParams.Receive.SenderClientId;
+
+        if (!IsServer ||
+            !running ||
+            !turnGate.IsTurnOpen ||
+            requestedGeneration != generation ||
+            session.Phase != BunkerPhase.RoundOneEvent ||
+            NetworkManager.ServerTime.Time >= serverDeadline ||
+            selectionCode < 0 ||
+            selectionCode > 7)
+        {
+            SendRevealResult(sender, requestedGeneration, false,
+                "Запрос устарел или личный ход уже завершён.");
+            return;
+        }
+
+        int participantId = turnGate.TurnOwnerId;
+
+        if (!CanAct(participantId) ||
+            model.HasSpentAction(participantId) ||
+            !IsCurrentHumanOwner(participantId, sender))
+        {
+            SendRevealResult(sender, requestedGeneration, false,
+                "Сервер не подтвердил это действие.");
+            return;
+        }
+
+        if (selectionCode >= 6)
+        {
+            int slot = selectionCode - 6;
+
+            if (!model.TryGetItem(
+                    participantId, slot, out var item) ||
+                item == null ||
+                item.InstanceId != expectedInstanceId)
+            {
+                SendRevealResult(sender, requestedGeneration, false,
+                    "Выбранная карта уже изменилась.");
+                return;
+            }
+        }
+
+        if (!dealer.TryRevealServerCard(
+                participantId, selectionCode, out _))
+        {
+            SendRevealResult(sender, requestedGeneration, false,
+                "Сервер отклонил раскрытие карты.");
+            return;
+        }
+
+        dealer.ServerRefreshCardViews();
+        SendRevealResult(sender, requestedGeneration, true,
+            "Действие принято сервером.");
+        CloseTurn();
+        AdvanceQueue();
+    }
+
+    private void SendRevealResult(
+        ulong clientId,
+        int requestGeneration,
+        bool accepted,
+        string message)
+    {
+        if (!IsServer ||
+            NetworkManager == null ||
+            !NetworkManager.ConnectedClients.ContainsKey(clientId))
+        {
+            return;
+        }
+
+        RevealResultRpc(
+            accepted,
+            requestGeneration,
+            message ?? "",
+            RpcTarget.Single(clientId, RpcTargetUse.Temp));
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void RevealResultRpc(
+        bool accepted,
+        int requestGeneration,
+        string message,
+        RpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId !=
+            Unity.Netcode.NetworkManager.ServerClientId ||
+            !localRevealPending ||
+            requestGeneration != localPendingGeneration)
+        {
+            return;
+        }
+
+        localRevealPending = false;
+        localPendingGeneration = 0;
+        LocalRevealResult?.Invoke(accepted, message ?? "");
+    }
+
+    private bool IsCurrentHumanOwner(
+        int participantId,
+        ulong sender)
+    {
+        if (!NetworkManager.ConnectedClients.ContainsKey(sender) ||
+            !registry.TryGetServerSnapshot(out var records))
+        {
+            return false;
+        }
+
+        foreach (var participant in records)
+        {
+            if (participant.ParticipantId == participantId &&
+                participant.Kind ==
+                    LobbyParticipantRegistry.ParticipantKind.Human &&
+                participant.IsConnected &&
+                participant.OwnerClientId.HasValue &&
+                participant.OwnerClientId.Value == sender)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ShowTurnRpc(
+        int participantId,
+        ulong owner,
+        double deadline,
+        int turnGeneration,
+        RpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId !=
+            Unity.Netcode.NetworkManager.ServerClientId)
+        {
+            return;
+        }
+
+        localActive = true;
+        localParticipant = participantId;
+        localOwner = owner;
+        localDeadline = deadline;
+        localGeneration = turnGeneration;
+
+        HideLegacySkip();
+
+        if (personalActionsPanel != null)
+            personalActionsPanel.SetActive(true);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void FinishQueueRpc(RpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId ==
+            Unity.Netcode.NetworkManager.ServerClientId)
+        {
+            BunkerChatFeed feed = GetComponent<BunkerChatFeed>();
+            if (feed != null && session != null)
+                feed.ArchivePersonalTurns(session.CurrentWeek);
+            HideLocal();
+        }
+
+        if (topStatusBar != null)
+            topStatusBar.SetStatus("Голосование запускается…");
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void QueueErrorRpc(RpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId !=
+            Unity.Netcode.NetworkManager.ServerClientId)
+        {
+            return;
+        }
+
+        localActive = false;
+        localRevealPending = false;
+        localPendingGeneration = 0;
+        HideLegacySkip();
+
+        if (personalActionsPanel != null)
+            personalActionsPanel.SetActive(true);
+
+        if (personalTurnText != null)
+        {
+            personalTurnText.text =
+                "Ошибка подготовки личных ходов. " +
+                "Проверьте Console хоста.";
+        }
+
+        if (topStatusBar != null)
+            topStatusBar.SetStatus("Ошибка личных ходов");
+    }
+
+    private void HideLegacySkip()
+    {
+        if (skipTurnButton == null)
+            return;
+
+        skipTurnButton.interactable = false;
+        skipTurnButton.gameObject.SetActive(false);
+    }
+
+    private void HideLocal()
+    {
+        localActive = false;
+        HideLegacySkip();
+
+        if (personalActionsPanel != null)
+            personalActionsPanel.SetActive(false);
+    }
+
+    public void ServerPrepareNextWeek()
+    {
+        if (!IsSpawned || !IsServer || running ||
+            !ServerFinished || (session.CurrentWeek != 2 && session.CurrentWeek != 3 &&
+             session.CurrentWeek != 4 && session.CurrentWeek != 5) ||
+            session.Phase != BunkerPhase.BetweenWeeks)
+            throw new InvalidOperationException(
+                "Нельзя перезапустить незавершённую очередь личных ходов.");
+
+        turnGate.Close();
+        waitingForBot = false;
+        botActionAt = 0;
+        order.Clear();
+        cursor = 0;
+        attempted = false;
+        ServerFinished = false;
+        model = null;
+        health = null;
+        // generation НЕ сбрасываем: старый RPC с прошлого круга
+        // не должен подходить к новой генерации хода.
+        ResetQueueUIRpc();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ResetQueueUIRpc(RpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId !=
+            Unity.Netcode.NetworkManager.ServerClientId)
+            return;
+
+        HideLocal();
+        localDeadline = 0;
+        localOwner = 0;
+        localParticipant = 0;
+        localRevealPending = false;
+        localPendingGeneration = 0;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        waitingForBot = false;
+        botActionAt = 0;
+        turnGate.Close();
+        model = null;
+        health = null;
+        running = false;
+        ServerFinished = false;
+        attempted = false;
+        localRevealPending = false;
+        localPendingGeneration = 0;
+        HideLocal();
+    }
+
+    public class ServerTurnGate
+    {
+        public bool IsTurnOpen { get; private set; }
+        public int TurnOwnerId { get; private set; }
+        public object PendingOffer => null;
+
+        public void Open(int participantId)
+        {
+            IsTurnOpen = true;
+            TurnOwnerId = participantId;
+        }
+
+        public void Close()
+        {
+            IsTurnOpen = false;
+            TurnOwnerId = -1;
+        }
+
+        public void Tick()
+        {
+        }
+    }
+}

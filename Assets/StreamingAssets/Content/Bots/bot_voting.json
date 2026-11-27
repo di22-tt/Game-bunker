@@ -1,0 +1,9 @@
+{
+  "bots": [
+    { "bot_order": 0, "strategy": "highest_chance" },
+    { "bot_order": 1, "strategy": "random_available" },
+    { "bot_order": 2, "strategy": "first_available" },
+    { "bot_order": 3, "strategy": "random_available" },
+    { "bot_order": 4, "strategy": "highest_chance" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "event_id": "round_01_ventilation",
+  "rules": [
+    {
+      "bot_order": 0,
+      "selection": "first_available"
+    },
+    {
+      "bot_order": 1,
+      "selection": "last_available"
+    },
+    {
+      "bot_order": 2,
+      "selection": "first_available"
+    },
+    {
+      "bot_order": 3,
+      "selection": "last_available"
+    },
+    {
+      "bot_order": 4,
+      "selection": "first_available"
+    }
+  ]
+}

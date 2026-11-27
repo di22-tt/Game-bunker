@@ -1,0 +1,114 @@
+{
+  "id": "round_01_ventilation",
+  "title": "Воздух с привкусом железа",
+  "type": "round_event",
+  "visibility": "public",
+  "tier": 1,
+  "associations": [
+    "air",
+    "tools",
+    "repair",
+    "engineering",
+    "mechanic"
+  ],
+  "text": "На третью ночь вентиляция начинает стучать. У дальней стены воздух почти не движется, на решётке оседает тёмная пыль. Панель управления ошибок не показывает. Она вообще подозрительно довольна собой.",
+  "options": [
+    {
+      "id": "inspect_drive",
+      "title": "Вскрыть привод",
+      "text": "Остановить секцию и снять кожух. Для работы потребуется подходящий инструмент.",
+      "conditions": {
+        "item_policy": "required",
+        "item_associations": [
+          "tools"
+        ],
+        "profession_associations": [
+          "repair",
+          "engineering",
+          "mechanic"
+        ],
+        "hobby_associations": [
+          "repair",
+          "engineering",
+          "mechanic"
+        ]
+      },
+      "success": {
+        "text": "Крепление привода восстановлено. Поток воздуха выравнивается.",
+        "flags": [
+          "ventilation_drive_repaired"
+        ]
+      },
+      "failure": {
+        "text": "Устранить неисправность не удалось. Секция возвращена в работу со старым стуком.",
+        "flags": [
+          "ventilation_drive_unresolved"
+        ]
+      }
+    },
+    {
+      "id": "isolate_section",
+      "title": "Отключить дальнюю секцию",
+      "text": "Перекрыть проблемную ветку. В случае успеха она останется без вентиляции.",
+      "conditions": {
+        "item_policy": "optional",
+        "item_associations": [
+          "tools"
+        ],
+        "profession_associations": [
+          "repair",
+          "mechanic"
+        ],
+        "hobby_associations": [
+          "repair",
+          "mechanic"
+        ]
+      },
+      "success": {
+        "text": "Основной сектор проветривается, но дальняя ветка отключена.",
+        "flags": [
+          "ventilation_branch_isolated"
+        ]
+      },
+      "failure": {
+        "text": "Заслонка не удерживается в закрытом положении. Проблемная ветка остаётся в работе.",
+        "flags": [
+          "ventilation_isolation_failed"
+        ]
+      }
+    },
+    {
+      "id": "reduce_speed",
+      "title": "Снизить обороты",
+      "text": "Попытаться уменьшить нагрузку через панель управления, не разбирая систему.",
+      "conditions": {
+        "item_policy": "optional",
+        "item_associations": [],
+        "profession_associations": [
+          "engineering"
+        ],
+        "hobby_associations": [
+          "engineering"
+        ]
+      },
+      "success": {
+        "text": "Привод работает тише. Причина неисправности остаётся.",
+        "flags": [
+          "ventilation_low_speed"
+        ]
+      },
+      "failure": {
+        "text": "Регулятор не удерживает режим. Обороты снова начинают плавать.",
+        "flags": [
+          "ventilation_control_unresolved"
+        ]
+      }
+    }
+  ],
+  "no_action": {
+    "text": "Никто не вмешивается. К концу недели стук становится привычным, а воздух у дальней стены — тяжелее.",
+    "flags": [
+      "ventilation_ignored"
+    ]
+  }
+}

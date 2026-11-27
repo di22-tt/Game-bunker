@@ -1,0 +1,1489 @@
+Canvas
+  RectTransform: anchors=(0.00,0.00)-(0.00,0.00), pivot=(0.50,0.50), anchoredPosition=(374.0,210.5), sizeDelta=(1919.4,1080.3)
+  Component: RectTransform
+  Component: Canvas
+  Component: CanvasScaler
+  Component: GraphicRaycaster
+  Background
+    RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(1920.0,1080.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+  ConnectionPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    NicknameInput
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,50.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: NicknameInput - HostIpInput - HostButton_0
+      Component: TMP_InputField
+      Text Area
+        RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(460.0,67.0)
+        Component: RectTransform
+        Component: RectMask2D
+        Placeholder
+          RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(460.0,68.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: TextMeshProUGUI
+            Text: "Твой ник"
+          Component: LayoutElement
+        Text
+          RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(460.0,68.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: TextMeshProUGUI
+            Text: "​"
+    HostButton
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-50.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: NicknameInput - HostIpInput - HostButton_0
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Создать игру"
+    HostIpInput
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-160.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: NicknameInput - HostIpInput - HostButton_0
+      Component: TMP_InputField
+      Text Area
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,-0.5), sizeDelta=(-20.0,-13.0)
+        Component: RectTransform
+        Component: RectMask2D
+        Placeholder
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: TextMeshProUGUI
+            Text: "IP хоста"
+          Component: LayoutElement
+        Text
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: TextMeshProUGUI
+            Text: "​"
+    ClientButton
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-270.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: ClientButton_0
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Подключиться"
+    ConnectionTitleText
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,350.0), sizeDelta=(700.0,90.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Бункер"
+    Logo
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,310.0), sizeDelta=(690.0,358.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Logo_0
+  LobbyPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    Panel
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(-400.0,20.0), sizeDelta=(780.0,520.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Panel_0
+    Panel (1)
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(400.0,20.0), sizeDelta=(780.0,520.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Panel_0
+    Panel 2
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-295.0), sizeDelta=(1580.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Panel 2_0
+    ReadyButton
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(-530.0,-390.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: ClientButton_0
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Готов"
+    PlayersListText
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(-400.0,-20.0), sizeDelta=(720.0,400.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Нет подключения"
+    LobbyTitleText
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,410.0), sizeDelta=(900.0,90.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Лобби"
+    PlayersTitleText
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(-400.0,230.0), sizeDelta=(720.0,60.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Подключенные люди"
+    LobbyInfoText
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(400.0,-20.0), sizeDelta=(720.0,400.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "СОСТАВ ПАРТИИ
+
+Люди: 4
+Боты: 2
+Всего персонажей: 6
+
+Постоянных мест в бункере: 4
+
+Боты занимают места, голосуют 
+и расходуют ресурсы 
+по общим правилам."
+    StartGameButton
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-390.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: NicknameInput - HostIpInput - HostButton_0
+      Component: Button
+        Interactable: False
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Начать партию"
+    StartConditionsText
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-295.0), sizeDelta=(1620.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Ожидание подключения"
+    LeaveLobbyButton
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(530.0,-390.0), sizeDelta=(520.0,80.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: NicknameInput - HostIpInput - HostButton_0
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Выйти из лобби"
+    BotControlsPanel
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(400.0,230.0), sizeDelta=(720.0,60.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Background
+      MinusBotButton
+        RectTransform: anchors=(0.00,0.50)-(0.00,0.50), pivot=(0.00,0.50), anchoredPosition=(6.0,0.0), sizeDelta=(50.0,50.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: none
+        Component: Button
+          Interactable: True
+        Text (TMP)
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: TextMeshProUGUI
+            Text: "-"
+      PlusBotButton
+        RectTransform: anchors=(1.00,0.50)-(1.00,0.50), pivot=(1.00,0.50), anchoredPosition=(-6.0,0.0), sizeDelta=(50.0,50.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: none
+        Component: Button
+          Interactable: True
+        Text (TMP)
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: TextMeshProUGUI
+            Text: "+"
+      BotCountText
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-120.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Боты: 2"
+    LobbyTittle
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,400.0), sizeDelta=(566.0,157.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: LobbyTittle_0
+  CardsPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    CardsScrollView
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,57.5), sizeDelta=(0.0,-225.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Background
+      Component: ScrollRect
+      Viewport
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(-17.0,-17.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UIMask
+        Component: Mask
+        Content
+          RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,77.1)
+          Component: RectTransform
+          Component: VerticalLayoutGroup
+          Component: ContentSizeFitter
+          CardsText
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(951.2,-38.5), sizeDelta=(1854.4,29.1)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: TextMeshProUGUI
+              Text: "Карты ещё не получены"
+      Scrollbar Horizontal
+        RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.00,0.00), anchoredPosition=(0.0,0.0), sizeDelta=(-17.0,20.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: Background
+        Component: Scrollbar
+        Sliding Area
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+          Component: RectTransform
+          Handle
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: UISprite
+      Scrollbar Vertical
+        RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,-17.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: Background
+        Component: Scrollbar
+        Sliding Area
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+          Component: RectTransform
+          Handle
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: UISprite
+    CloseCardsButton
+      RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(10.0,-10.0), sizeDelta=(230.0,35.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Вернуться к событию"
+  EventPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    EventTitleText
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-20.0), sizeDelta=(-60.0,50.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Событие первой недели"
+    EventBodyText
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-80.0), sizeDelta=(-60.0,110.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Здесь появится описание события"
+    Option1Button
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-210.0), sizeDelta=(-60.0,90.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: False
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Вариант 1"
+    Option2Button
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-310.0), sizeDelta=(-60.0,90.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: False
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Вариант 1"
+    Option3Button
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-410.0), sizeDelta=(-60.0,90.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: False
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Вариант 1"
+    EventStatusText
+      RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,10.0), sizeDelta=(-60.0,65.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Пока только просмотр"
+  OpenInventoryButton
+    RectTransform: anchors=(1.00,1.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(-15.0,-10.0), sizeDelta=(180.0,35.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: UISprite
+    Component: Button
+      Interactable: True
+    Text (TMP)
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Мой инвентарь"
+  InventoryPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-40.0,-40.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    InventoryText
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,30.0), sizeDelta=(-50.0,-110.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "МОЙ ИНВЕНТАРЬ
+
+Слот 1: стартовый предмет
+
+Слот 2: свободен"
+    CloseInventoryButton
+      RectTransform: anchors=(0.50,0.00)-(0.50,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,20.0), sizeDelta=(240.0,45.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Закрыть"
+  TradePanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-30.0,-30.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    TradeSummaryText
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-10.0), sizeDelta=(-40.0,175.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Мои предметы и предложение сделки"
+    RecipientDropdown
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-195.0), sizeDelta=(-40.0,35.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: TMP_Dropdown
+        Options: 3
+      Label
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(-7.5,-0.5), sizeDelta=(-35.0,-13.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Option A"
+      Arrow
+        RectTransform: anchors=(1.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(-15.0,0.0), sizeDelta=(20.0,20.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: DropdownArrow
+      Template
+        RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.50,1.00), anchoredPosition=(0.0,2.0), sizeDelta=(0.0,150.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UISprite
+        Component: ScrollRect
+        Viewport
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(-18.0,0.0)
+          Component: RectTransform
+          Component: Mask
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: UIMask
+          Content
+            RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,28.0)
+            Component: RectTransform
+            Item
+              RectTransform: anchors=(0.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,20.0)
+              Component: RectTransform
+              Component: Toggle
+              Item Background
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+              Item Checkmark
+                RectTransform: anchors=(0.00,0.50)-(0.00,0.50), pivot=(0.50,0.50), anchoredPosition=(10.0,0.0), sizeDelta=(20.0,20.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: Checkmark
+              Item Label
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(5.0,-0.5), sizeDelta=(-30.0,-3.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Option A"
+        Scrollbar
+          RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: Background
+          Component: Scrollbar
+          Sliding Area
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+            Component: RectTransform
+            Handle
+              RectTransform: anchors=(0.00,0.00)-(1.00,0.20), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+    OwnSlotDropdown
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-240.0), sizeDelta=(-40.0,35.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: TMP_Dropdown
+        Options: 3
+      Label
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(-7.5,-0.5), sizeDelta=(-35.0,-13.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Option A"
+      Arrow
+        RectTransform: anchors=(1.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(-15.0,0.0), sizeDelta=(20.0,20.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: DropdownArrow
+      Template
+        RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.50,1.00), anchoredPosition=(0.0,2.0), sizeDelta=(0.0,150.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UISprite
+        Component: ScrollRect
+        Viewport
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(-18.0,0.0)
+          Component: RectTransform
+          Component: Mask
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: UIMask
+          Content
+            RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,28.0)
+            Component: RectTransform
+            Item
+              RectTransform: anchors=(0.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,20.0)
+              Component: RectTransform
+              Component: Toggle
+              Item Background
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+              Item Checkmark
+                RectTransform: anchors=(0.00,0.50)-(0.00,0.50), pivot=(0.50,0.50), anchoredPosition=(10.0,0.0), sizeDelta=(20.0,20.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: Checkmark
+              Item Label
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(5.0,-0.5), sizeDelta=(-30.0,-3.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Option A"
+        Scrollbar
+          RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: Background
+          Component: Scrollbar
+          Sliding Area
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+            Component: RectTransform
+            Handle
+              RectTransform: anchors=(0.00,0.00)-(1.00,0.20), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+    OtherSlotDropdown
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-285.0), sizeDelta=(-40.0,35.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: TMP_Dropdown
+        Options: 3
+      Label
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(-7.5,-0.5), sizeDelta=(-35.0,-13.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Option A"
+      Arrow
+        RectTransform: anchors=(1.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(-15.0,0.0), sizeDelta=(20.0,20.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: DropdownArrow
+      Template
+        RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.50,1.00), anchoredPosition=(0.0,2.0), sizeDelta=(0.0,150.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UISprite
+        Component: ScrollRect
+        Viewport
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(-18.0,0.0)
+          Component: RectTransform
+          Component: Mask
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: UIMask
+          Content
+            RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,28.0)
+            Component: RectTransform
+            Item
+              RectTransform: anchors=(0.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,20.0)
+              Component: RectTransform
+              Component: Toggle
+              Item Background
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+              Item Checkmark
+                RectTransform: anchors=(0.00,0.50)-(0.00,0.50), pivot=(0.50,0.50), anchoredPosition=(10.0,0.0), sizeDelta=(20.0,20.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: Checkmark
+              Item Label
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(5.0,-0.5), sizeDelta=(-30.0,-3.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Option A"
+        Scrollbar
+          RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: Background
+          Component: Scrollbar
+          Sliding Area
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+            Component: RectTransform
+            Handle
+              RectTransform: anchors=(0.00,0.00)-(1.00,0.20), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+    GiftButton
+      RectTransform: anchors=(0.50,1.00)-(0.50,1.00), pivot=(0.50,1.00), anchoredPosition=(-90.0,-340.0), sizeDelta=(160.0,40.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Передать"
+    SwapButton
+      RectTransform: anchors=(0.50,1.00)-(0.50,1.00), pivot=(0.50,1.00), anchoredPosition=(90.0,-340.0), sizeDelta=(160.0,40.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Обменять"
+    AcceptButton
+      RectTransform: anchors=(0.50,1.00)-(0.50,1.00), pivot=(0.50,1.00), anchoredPosition=(-180.0,-395.0), sizeDelta=(160.0,40.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Принять"
+    DeclineButton
+      RectTransform: anchors=(0.50,1.00)-(0.50,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-395.0), sizeDelta=(160.0,40.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Отказаться"
+    CancelButton
+      RectTransform: anchors=(0.50,1.00)-(0.50,1.00), pivot=(0.50,1.00), anchoredPosition=(180.0,-395.0), sizeDelta=(160.0,40.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Отменить"
+    TradeStatusText
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-450.0), sizeDelta=(-40.0,75.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Здесь появится ответ хоста"
+    CloseTradeButton
+      RectTransform: anchors=(0.50,0.00)-(0.50,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,15.0), sizeDelta=(240.0,40.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Закрыть окно"
+  OpenRevealButton
+    RectTransform: anchors=(1.00,1.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(-375.0,-10.0), sizeDelta=(160.0,35.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: UISprite
+    Component: Button
+      Interactable: True
+    Text (TMP)
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Раскрыть"
+  RevealPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,-17.5), sizeDelta=(-50.0,-85.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    RevealStatusText
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-20.0), sizeDelta=(-40.0,120.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Выбранная карта станет публичной.
+Раскрытие расходует одно личное действие и не отменяется."
+    RevealDropdown
+      RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-165.0), sizeDelta=(-40.0,45.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: TMP_Dropdown
+        Options: 3
+      Label
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(-7.5,-0.5), sizeDelta=(-35.0,-13.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Option A"
+      Arrow
+        RectTransform: anchors=(1.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(-15.0,0.0), sizeDelta=(20.0,20.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: DropdownArrow
+      Template
+        RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.50,1.00), anchoredPosition=(0.0,2.0), sizeDelta=(0.0,150.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UISprite
+        Component: ScrollRect
+        Viewport
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(-18.0,0.0)
+          Component: RectTransform
+          Component: Mask
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: UIMask
+          Content
+            RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,28.0)
+            Component: RectTransform
+            Item
+              RectTransform: anchors=(0.00,0.50)-(1.00,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,20.0)
+              Component: RectTransform
+              Component: Toggle
+              Item Background
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+              Item Checkmark
+                RectTransform: anchors=(0.00,0.50)-(0.00,0.50), pivot=(0.50,0.50), anchoredPosition=(10.0,0.0), sizeDelta=(20.0,20.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: Checkmark
+              Item Label
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(5.0,-0.5), sizeDelta=(-30.0,-3.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Option A"
+        Scrollbar
+          RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,0.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: Background
+          Component: Scrollbar
+          Sliding Area
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+            Component: RectTransform
+            Handle
+              RectTransform: anchors=(0.00,0.00)-(1.00,0.20), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+    ConfirmRevealButton
+      RectTransform: anchors=(0.50,1.00)-(0.50,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-245.0), sizeDelta=(320.0,50.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Раскрыть выбранное"
+    CloseRevealButton
+      RectTransform: anchors=(0.50,0.00)-(0.50,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,20.0), sizeDelta=(240.0,45.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Закрыть"
+  ResultPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-40.0,-40.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    ResultText
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,37.5), sizeDelta=(-50.0,-115.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: TextMeshProUGUI
+        Text: "Здесь появится результат первой недели"
+    FinishRoundButton
+      RectTransform: anchors=(0.50,0.00)-(0.50,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,20.0), sizeDelta=(300.0,50.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Итог недели"
+  TopBar
+    RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-24.0), sizeDelta=(-48.0,104.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+  ParticipantsPanel
+    RectTransform: anchors=(0.00,0.00)-(0.00,1.00), pivot=(0.00,0.50), anchoredPosition=(24.0,86.0), sizeDelta=(440.0,-476.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    ParticipantsScrollView
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Background
+      Component: ScrollRect
+      Viewport
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(-12.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UIMask
+        Component: Mask
+        Content
+          RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,65.9)
+          Component: RectTransform
+          Component: VerticalLayoutGroup
+          Component: ContentSizeFitter
+          PhasesBlock
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(214.0,-49.9), sizeDelta=(396.0,0.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: none
+            Component: LayoutElement
+            PhasesHeading
+              RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-12.0), sizeDelta=(0.0,24.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Фазы партии"
+            PhasesListText
+              RectTransform: anchors=(0.00,0.00)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-18.0), sizeDelta=(-32.0,-60.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "<color=#F1B928>1. Неделя 1 — текущая</color>
+<color=#8E8994>2. Неделя 2</color>
+<color=#8E8994>3. Неделя 3</color>
+<color=#8E8994>4. Неделя 4</color>
+<color=#8E8994>5. Неделя 5</color>"
+          ParticipantsCountText
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(214.0,-24.9), sizeDelta=(396.0,17.9)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: TextMeshProUGUI
+              Text: "Претендентов 6 · Мест: 4"
+            Component: LayoutElement
+          ParticipantRow
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(214.0,-100.0), sizeDelta=(396.0,168.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: none
+            Component: LayoutElement
+            Component: ParticipantChipsLayout
+            Component: ParticipantRowView
+            TurnAccent
+              RectTransform: anchors=(0.00,0.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(4.0,-16.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: none
+            NicknameText
+              RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-12.0), sizeDelta=(-28.0,30.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Участник"
+            ParticipantMetaText
+              RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-44.0), sizeDelta=(-28.0,24.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: ""
+            ParticipantStatusText
+              RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-70.0), sizeDelta=(-28.0,22.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: ""
+            CardsChips
+              RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-96.0), sizeDelta=(-28.0,58.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: Background
+              ProfessionChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(96.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Профессия"
+              AgeChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(102.0,0.0), sizeDelta=(73.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Возраст"
+              HealthChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(181.0,0.0), sizeDelta=(83.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Здоровье"
+              PhobiaChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(270.0,0.0), sizeDelta=(61.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Фобия"
+              FactChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,-32.0), sizeDelta=(50.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Факт"
+              HobbyChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(56.0,-32.0), sizeDelta=(60.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Хобби"
+              BaggageOneChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(122.0,-32.0), sizeDelta=(71.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Багаж 1"
+              BaggageTwoChip
+                RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.00,1.00), anchoredPosition=(199.0,-32.0), sizeDelta=(71.0,26.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: Image
+                  Image sprite: none
+                Label
+                  RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-16.0,0.0)
+                  Component: RectTransform
+                  Component: CanvasRenderer
+                  Component: TextMeshProUGUI
+                    Text: "Багаж 2"
+      Scrollbar Horizontal
+        RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.00,0.00), anchoredPosition=(0.0,0.0), sizeDelta=(-17.0,20.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: Background
+        Component: Scrollbar
+        Sliding Area
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+          Component: RectTransform
+          Handle
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: UISprite
+      Scrollbar Vertical
+        RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,1.00), anchoredPosition=(-2.0,-8.0), sizeDelta=(6.0,-16.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: Background
+        Component: Scrollbar
+        Sliding Area
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-20.0,-20.0)
+          Component: RectTransform
+          Handle
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(20.0,20.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: UISprite
+  FeedPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(232.0,86.0), sizeDelta=(-512.0,-476.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    FeedScrollView
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-24.0,-24.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Background
+      Component: ScrollRect
+      Viewport
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.00,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: UIMask
+        Component: Mask
+        Content
+          RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,712.0)
+          Component: RectTransform
+          Component: VerticalLayoutGroup
+          Component: ContentSizeFitter
+          FeedEntryTemplate
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(691.9,-24.3), sizeDelta=(1359.8,24.6)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: TextMeshProUGUI
+              Text: "Участник: Проверка отображения сообщения в ленте."
+          StudyFeedEntry
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(691.7,-12.0), sizeDelta=(1359.4,180.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: Background
+            Component: LayoutElement
+            RoundProgressText
+              RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-12.0), sizeDelta=(-32.0,100.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Ожидание запуска партии"
+            ReadyForEventButton
+              RectTransform: anchors=(0.50,0.00)-(0.50,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,12.0), sizeDelta=(320.0,45.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+              Component: Button
+                Interactable: True
+              Text (TMP)
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Готов к событию"
+          EventStatusText
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.00), anchoredPosition=(691.7,-264.0), sizeDelta=(1359.4,60.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: TextMeshProUGUI
+              Text: "Пока только просмотр"
+            Component: LayoutElement
+          EventFeedEntry
+            RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(691.7,-276.0), sizeDelta=(1359.4,424.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: none
+            Component: VerticalLayoutGroup
+            EventTitleText
+              RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(679.7,-16.0), sizeDelta=(1327.4,40.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Событие первой недели"
+              Component: LayoutElement
+            EventBodyText
+              RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(679.7,-64.0), sizeDelta=(1327.4,80.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Здесь появится описание события"
+              Component: LayoutElement
+            Option1Button
+              RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(679.7,-152.0), sizeDelta=(1327.4,80.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+              Component: Button
+                Interactable: False
+              Component: LayoutElement
+              Text (TMP)
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Вариант 1"
+            Option2Button
+              RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(679.7,-240.0), sizeDelta=(1327.4,80.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+              Component: Button
+                Interactable: False
+              Component: LayoutElement
+              Text (TMP)
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Вариант 1"
+            Option3Button
+              RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,1.00), anchoredPosition=(679.7,-328.0), sizeDelta=(1327.4,80.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: Image
+                Image sprite: UISprite
+              Component: Button
+                Interactable: False
+              Component: LayoutElement
+              Text (TMP)
+                RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+                Component: RectTransform
+                Component: CanvasRenderer
+                Component: TextMeshProUGUI
+                  Text: "Вариант 1"
+          PersonalTurnFeedEntry 
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.00), anchoredPosition=(0.0,16.0), sizeDelta=(-32.0,-32.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: Image
+              Image sprite: Background
+            Component: LayoutElement
+            PersonalTurnText
+              RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(-112.0,0.0), sizeDelta=(-256.0,-24.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Ожидание личного хода"
+  BottomCardsPanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,0.00), pivot=(0.50,0.00), anchoredPosition=(0.0,24.0), sizeDelta=(-48.0,276.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: none
+    Component: OwnCardImageView
+    Component: OwnHandRevealInput
+    OwnCardsGrid
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(-277.0,0.0), sizeDelta=(-586.0,-32.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: none
+      Component: GridLayoutGroup
+      OwnCard01
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(93.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard02
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(250.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard03
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(407.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard04
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(564.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard05
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(721.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard06
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(878.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard07
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(1035.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+      OwnCard08
+        RectTransform: anchors=(0.00,1.00)-(0.00,1.00), pivot=(0.50,0.50), anchoredPosition=(1192.4,-122.0), sizeDelta=(145.0,205.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: profession_test_01_0
+    BottomInteractionPanel
+      RectTransform: anchors=(1.00,0.00)-(1.00,1.00), pivot=(1.00,0.50), anchoredPosition=(-16.0,0.0), sizeDelta=(550.0,-32.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Background
+      MessageComposer
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: Background
+        MessageInput
+          RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,28.0), sizeDelta=(0.0,-56.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: InputFieldBackground
+          Component: TMP_InputField
+          Component: InputPlaceholderOnFocus
+          Text Area
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,-0.5), sizeDelta=(-20.0,-13.0)
+            Component: RectTransform
+            Component: RectMask2D
+            Placeholder
+              RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-24.0,-24.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "Введите сообщение…"
+              Component: LayoutElement
+            Text
+              RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-24.0,-24.0)
+              Component: RectTransform
+              Component: CanvasRenderer
+              Component: TextMeshProUGUI
+                Text: "​"
+        SendMessageButton
+          RectTransform: anchors=(1.00,0.00)-(1.00,0.00), pivot=(1.00,0.00), anchoredPosition=(-8.0,8.0), sizeDelta=(180.0,44.0)
+          Component: RectTransform
+          Component: CanvasRenderer
+          Component: Image
+            Image sprite: UISprite
+          Component: Button
+            Interactable: True
+          Text (TMP)
+            RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+            Component: RectTransform
+            Component: CanvasRenderer
+            Component: TextMeshProUGUI
+              Text: "Отправить"
+      PhaseHintText
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-32.0,-32.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Проголосуйте за вариант события 
+в основной области."
+  ProloguePanel
+    RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+    Component: RectTransform
+    Component: CanvasRenderer
+    Component: Image
+      Image sprite: Background
+    Component: PrologueVisuals
+    Component: PrologueController
+    IllustrationFrame
+      RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: Background
+      PrologueIllustration
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(0.0,0.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: Image
+          Image sprite: ill_nuclear_0
+    PrologueInfoPanel
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,36.0), sizeDelta=(960.0,520.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: none
+      PrologueEyebrowText
+        RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-28.0), sizeDelta=(-80.0,24.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Катастрофа"
+      PrologueTitleText
+        RectTransform: anchors=(0.00,1.00)-(1.00,1.00), pivot=(0.50,1.00), anchoredPosition=(0.0,-68.0), sizeDelta=(-80.0,88.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Пепельное небо"
+      PrologueBodyText
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,-70.0), sizeDelta=(-80.0,-204.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "После обмена ударами небо затянуло пеплом. За стенами убежища — холод и радиоактивная пыль, внутри — шесть незнакомцев и четыре постоянных места.
+
+Впереди пять недель совместной жизни, опасных событий и трудных решений. Подземные стены защищают не от всего: ошибки могут стоить здоровья, а недоверие — места в группе.
+
+Карты каждого пока скрыты. Вам предстоит решить, что раскрыть, как помочь остальным и кого оставить рядом."
+      PrologueReadyText
+        RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-364.0), sizeDelta=(720.0,28.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Ожидаем подтверждения участников"
+    ConfirmPrologueButton
+      RectTransform: anchors=(0.50,0.50)-(0.50,0.50), pivot=(0.50,0.50), anchoredPosition=(0.0,-278.0), sizeDelta=(360.0,60.0)
+      Component: RectTransform
+      Component: CanvasRenderer
+      Component: Image
+        Image sprite: UISprite
+      Component: Button
+        Interactable: True
+      Text (TMP)
+        RectTransform: anchors=(0.00,0.00)-(1.00,1.00), pivot=(0.50,0.50), anchoredPosition=(0.0,0.0), sizeDelta=(-24.0,-16.0)
+        Component: RectTransform
+        Component: CanvasRenderer
+        Component: TextMeshProUGUI
+          Text: "Я прочитал"
