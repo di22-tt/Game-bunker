@@ -22,6 +22,7 @@ public class LobbyNetworkManager : MonoBehaviour
     public UnityTransport transport;
 
     private const ushort Port = 7777;
+    private const int DisconnectTimeoutMs = 6000;
 
     private NetworkManager manager;
     private bool initialized;
@@ -55,6 +56,7 @@ public class LobbyNetworkManager : MonoBehaviour
             return;
         }
 
+        transport.DisconnectTimeoutMS = DisconnectTimeoutMs;
         hostButton.onClick.AddListener(StartHost);
         clientButton.onClick.AddListener(StartClient);
         gameObject.AddComponent<BunkerGameMenu>().Initialize(manager,
