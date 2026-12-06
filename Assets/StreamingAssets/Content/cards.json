@@ -1,0 +1,1154 @@
+{
+  "cards": [
+    {
+      "id": "profession_test_01",
+      "title": "Механик",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "repair",
+        "mechanical"
+      ],
+      "text": "Десять лет ремонтировал промышленное оборудование. Привык искать причину поломки, а не виноватого."
+    },
+    {
+      "id": "profession_test_02",
+      "title": "Фельдшер",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "medical",
+        "first_aid"
+      ],
+      "text": "Работал в выездной бригаде. Умеет оказывать первую помощь, но без препаратов и оборудования возможности ограничены."
+    },
+    {
+      "id": "profession_test_03",
+      "title": "Электрик",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "electrical",
+        "repair"
+      ],
+      "text": "Обслуживал электросети зданий. Отличает неисправную линию от той, к которой лучше пока не подходить."
+    },
+    {
+      "id": "profession_test_04",
+      "title": "Агроном",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "agriculture",
+        "cultivation"
+      ],
+      "text": "Работал с тепличными культурами. Знает, как организовать выращивание растений при наличии подходящих условий."
+    },
+    {
+      "id": "profession_test_05",
+      "title": "Повар",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "cooking",
+        "food_storage"
+      ],
+      "text": "Готовил для большой столовой. Умеет планировать питание и работать с ограниченным набором продуктов."
+    },
+    {
+      "id": "profession_test_06",
+      "title": "Диспетчер",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "coordination",
+        "logistics"
+      ],
+      "text": "Координировал аварийные выезды. Привык распределять задачи, когда информации мало, а желающих командовать много."
+    },
+    {
+      "id": "age_test_01",
+      "title": "25 лет",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 25 лет. После раскрытия вклад в шанс каждого доступного варианта события: +3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 25
+    },
+    {
+      "id": "age_test_02",
+      "title": "32 года",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 32 года. После раскрытия вклад в шанс каждого доступного варианта события: +3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 32
+    },
+    {
+      "id": "age_test_03",
+      "title": "39 лет",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 39 лет. После раскрытия вклад в шанс каждого доступного варианта события: +3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 39
+    },
+    {
+      "id": "age_test_04",
+      "title": "46 лет",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 46 лет. После раскрытия вклад в шанс каждого доступного варианта события: +3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 46
+    },
+    {
+      "id": "age_test_05",
+      "title": "53 года",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 53 года. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 53
+    },
+    {
+      "id": "age_test_06",
+      "title": "60 лет",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 60 лет. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 60
+    },
+    {
+      "id": "age_test_07",
+      "title": "21 год",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 21 год. После раскрытия вклад в шанс каждого доступного варианта события: +3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 21
+    },
+    {
+      "id": "age_test_08",
+      "title": "67 лет",
+      "type": "age",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "adult"
+      ],
+      "text": "Возраст: 67 лет. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Возраст сам по себе не открывает варианты.",
+      "age_years": 67
+    },
+    {
+      "id": "health_test_01",
+      "title": "Абсолютно здоров",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "health_stable"
+      ],
+      "text": "Заболеваний нет. Начальное HP — 10/10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: +5 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "full"
+    },
+    {
+      "id": "health_test_02",
+      "title": "Старая травма колена",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "knee_history"
+      ],
+      "text": "Когда-то повредил колено. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_test_03",
+      "title": "Бронхиальная астма",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "asthma"
+      ],
+      "text": "Есть хроническое заболевание дыхательных путей. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_test_04",
+      "title": "Близорукость, очки при себе",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "vision_glasses"
+      ],
+      "text": "Пользуется корректирующими очками. Очки не занимают слот багажа и не дают отдельного бонуса. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_test_05",
+      "title": "Хронические боли в спине",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "back_history"
+      ],
+      "text": "Периодически беспокоит спина. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_test_06",
+      "title": "Аллергия на пыль",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "dust_sensitivity"
+      ],
+      "text": "Есть чувствительность к пыли. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "baggage_test_01",
+      "title": "Набор ручных инструментов",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "tools",
+        "repair"
+      ],
+      "text": "Отвёртки, пассатижи, ключи и небольшой молоток. Запасных деталей и электроинструмента нет.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_test_02",
+      "title": "Перевязочный комплект",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "medical_supplies",
+        "first_aid"
+      ],
+      "text": "Упакованные бинты, марля, пластыри и ножницы. Обычный предмет для условий событий: раскрытие этой карты не восстанавливает HP.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_test_03",
+      "title": "Мультиметр",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "electrical",
+        "diagnostics"
+      ],
+      "text": "Прибор для электрических измерений со щупами. Сам по себе ничего не ремонтирует.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_test_04",
+      "title": "Пакет семян зелени",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "seeds",
+        "cultivation"
+      ],
+      "text": "Подписанные пакетики семян съедобной зелени. Грунта, удобрений и готовой еды в багаже нет.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_test_05",
+      "title": "Набор для шитья",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "sewing_tools",
+        "fabric"
+      ],
+      "text": "Иглы, прочные нитки, ножницы и тканевые заплаты. Для металлических повреждений не подходит.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_test_06",
+      "title": "Бумажный технический справочник",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "reference",
+        "maintenance"
+      ],
+      "text": "Справочник по обслуживанию типового оборудования. Не содержит плана этого бункера или ответов на все неисправности.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_heal_01",
+      "title": "Лечебная карта",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "healing"
+      ],
+      "text": "При раскрытии восстанавливает владельцу до 2 HP, но не выше 10. Одноразовая: после применения освобождает слот. При полном HP применить нельзя. Не воскрешает погибшего.",
+      "effect": "heal"
+    },
+    {
+      "id": "phobia_test_01",
+      "title": "Страх полной темноты",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_darkness"
+      ],
+      "text": "В полной темноте трудно сохранять спокойствие. При работающем освещении страх выражен слабее."
+    },
+    {
+      "id": "phobia_test_02",
+      "title": "Страх огня",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_fire"
+      ],
+      "text": "Открытое пламя вызывает сильную тревогу. Это не означает автоматический отказ от любого действия рядом с огнём."
+    },
+    {
+      "id": "phobia_test_03",
+      "title": "Страх тесных проходов",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_confined_passages"
+      ],
+      "text": "Особенно тяжело переносит узкие технические лазы. Обычная комната сама по себе не считается таким проходом."
+    },
+    {
+      "id": "phobia_test_04",
+      "title": "Страх крови",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_blood"
+      ],
+      "text": "Вид открытых ран вызывает сильное напряжение. Конкретные последствия задаются событием."
+    },
+    {
+      "id": "phobia_test_05",
+      "title": "Страх глубокой воды",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_deep_water"
+      ],
+      "text": "Пугает необходимость погружаться в воду или заходить туда, где не видно дна."
+    },
+    {
+      "id": "phobia_test_06",
+      "title": "Страх резких громких звуков",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_loud_noise"
+      ],
+      "text": "Внезапный грохот выбивает из колеи. Постоянный тихий шум оборудования не равнозначен этому триггеру."
+    },
+    {
+      "id": "fact_test_01",
+      "title": "Обслуживал подземные сооружения",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "underground",
+        "maintenance"
+      ],
+      "text": "Работал в подземных технических помещениях. С этим конкретным бункером не знаком."
+    },
+    {
+      "id": "fact_test_02",
+      "title": "Участвовал в учениях по эвакуации",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "evacuation",
+        "coordination"
+      ],
+      "text": "Несколько раз помогал организовывать учебную эвакуацию. Реальной катастрофы такого масштаба не переживал."
+    },
+    {
+      "id": "fact_test_03",
+      "title": "Вёл складской учёт",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "inventory",
+        "logistics"
+      ],
+      "text": "Отвечал за учёт запасов и поиск расхождений. Не создаёт дополнительные ресурсы одним подсчётом."
+    },
+    {
+      "id": "fact_test_04",
+      "title": "Помогал восстанавливать теплицу",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "greenhouse",
+        "cultivation"
+      ],
+      "text": "Участвовал в восстановлении небольшой теплицы. Помнит практические детали, но не заменяет профильного специалиста."
+    },
+    {
+      "id": "fact_test_05",
+      "title": "Работал на пищевом складе",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "food_storage",
+        "inventory"
+      ],
+      "text": "Знаком с организацией хранения продуктов и осмотром упаковок. Не гарантирует сохранность любого запаса."
+    },
+    {
+      "id": "fact_test_06",
+      "title": "Жил в длительной экспедиции",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "expedition",
+        "rationing"
+      ],
+      "text": "Несколько месяцев провёл в изолированной группе. Знаком с распределением обязанностей и ограниченных запасов."
+    },
+    {
+      "id": "hobby_test_01",
+      "title": "Радиолюбительство",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "radio",
+        "electronics"
+      ],
+      "text": "Собирал простые приёмники и ремонтировал старую электронику. Радиопередатчика при себе нет."
+    },
+    {
+      "id": "hobby_test_02",
+      "title": "Огородничество",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "cultivation",
+        "gardening"
+      ],
+      "text": "Выращивал овощи на небольшом участке. Семян и инструментов эта карта не добавляет."
+    },
+    {
+      "id": "hobby_test_03",
+      "title": "Шитьё и ремонт одежды",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "sewing",
+        "fabric"
+      ],
+      "text": "Умеет чинить одежду и работать с тканью. Для сложной работы нужны подходящие материалы."
+    },
+    {
+      "id": "hobby_test_04",
+      "title": "Походы",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "outdoor",
+        "rationing"
+      ],
+      "text": "Регулярно ходил в многодневные походы. Личного туристического снаряжения карта не выдаёт."
+    },
+    {
+      "id": "hobby_test_05",
+      "title": "Переплёт и реставрация книг",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "paper_repair",
+        "precision"
+      ],
+      "text": "Любит восстанавливать бумажные книги. Привык к аккуратной работе с мелкими повреждениями."
+    },
+    {
+      "id": "hobby_test_06",
+      "title": "Разведение съедобных грибов",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "fungiculture",
+        "cultivation"
+      ],
+      "text": "Выращивал съедобные грибы в контролируемых условиях. Для повторения нужны подходящие материалы и время."
+    },
+    {
+      "id": "profession_ground_01",
+      "title": "Сантехник",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "repair",
+        "plumbing",
+        "water"
+      ],
+      "text": "Пятнадцать лет чинил трубы, смесители и канализацию. Не боится ни протечки, ни чужих вопросов о запахе."
+    },
+    {
+      "id": "profession_ground_02",
+      "title": "Курьер",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "logistics",
+        "navigation",
+        "stamina"
+      ],
+      "text": "Знает город лучше навигатора и умеет быстро считать, сколько ещё адресов осталось. В бункере адресов нет, но привычка осталась."
+    },
+    {
+      "id": "profession_ground_03",
+      "title": "Продавец-консультант",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "communication",
+        "inventory",
+        "persuasion"
+      ],
+      "text": "Умеет объяснить пользу вещи, которой сам не понимает. Вежлив даже с людьми, которые явно не правы."
+    },
+    {
+      "id": "profession_ground_04",
+      "title": "Системный администратор",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "electronics",
+        "networks",
+        "repair"
+      ],
+      "text": "Годы перезагружал то, что должно было работать само. Разбирается в проводах, паролях и людях, которые всё сломали."
+    },
+    {
+      "id": "profession_ground_05",
+      "title": "Воспитатель детского сада",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "coordination",
+        "first_aid",
+        "morale"
+      ],
+      "text": "Спокоен, когда двадцать человек одновременно хотят есть, спать, драться и жаловаться. Бункер для него — просто большая группа."
+    },
+    {
+      "id": "profession_meme_06",
+      "title": "Тамада",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "communication",
+        "improvisation"
+      ],
+      "text": "Может превратить любую неловкую паузу в конкурс. Даже в очереди за водой."
+    },
+    {
+      "id": "profession_meme_07",
+      "title": "Стример",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "communication",
+        "morale",
+        "improvisation"
+      ],
+      "text": "Привык говорить в пустую комнату и называть это работой. Умеет держать внимание, пока не кончился интернет."
+    },
+    {
+      "id": "profession_meme_08",
+      "title": "Дегустатор кормов",
+      "type": "profession",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "food_storage",
+        "cooking",
+        "morale"
+      ],
+      "text": "Профессионально определял, почему корм для животных «не тот». Гарантирует честный вердикт любой консерве."
+    },
+    {
+      "id": "health_ground_01",
+      "title": "Плохой сон",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "sleep_issues",
+        "fatigue"
+      ],
+      "text": "Плохо высыпается даже в спокойной обстановке. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_ground_02",
+      "title": "Слабый желудок",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "digestion",
+        "food_risk"
+      ],
+      "text": "Чувствителен к непривычной пище. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_ground_03",
+      "title": "Низкое давление",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fatigue",
+        "physical_risk"
+      ],
+      "text": "Бывает слабость из-за низкого давления. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_ground_04",
+      "title": "Старый перелом руки",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "arm_history",
+        "physical_risk"
+      ],
+      "text": "Рука работает, но напоминает о старом переломе. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_ground_05",
+      "title": "Хроническая бессонница",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "sleep_issues",
+        "stress"
+      ],
+      "text": "Долго не может уснуть и часто просыпается. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_meme_06",
+      "title": "Аллергия на понедельники",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "stress",
+        "morale"
+      ],
+      "text": "Называет неприязнь к началу недели «аллергией на понедельники». Шуточное название не создаёт отдельного эффекта по дням недели. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_meme_07",
+      "title": "Храп как перфоратор",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "sleep_issues",
+        "noise"
+      ],
+      "text": "Сам высыпается отлично, но громко храпит. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "health_meme_08",
+      "title": "Непереносимость лактозы",
+      "type": "health",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "digestion",
+        "food_risk"
+      ],
+      "text": "Плохо переносит молочные продукты. Начальное HP — случайное целое от 6 до 10; максимум — 10. После раскрытия вклад в шанс каждого доступного варианта события: -3 п.п. Текущее HP не меняет этот вклад.",
+      "initial_hp_mode": "random"
+    },
+    {
+      "id": "baggage_ground_01",
+      "title": "Фонарик с запасными батарейками",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "light",
+        "exploration"
+      ],
+      "text": "Рабочий фонарик и три батарейки. Не решает проблему темноты, но хотя бы позволяет увидеть, где она началась.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_ground_02",
+      "title": "Аптечка первой помощи",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "medical_supplies",
+        "first_aid"
+      ],
+      "text": "Бинты, антисептик, обезболивающее и инструкция, которую никто не читал. Подходит для обработки мелких травм.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_ground_03",
+      "title": "Мультитул",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "tools",
+        "repair",
+        "improvisation"
+      ],
+      "text": "Плоскогубцы, нож, отвёртка и ещё десять вещей, которые нужны не тогда, когда они нужны.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_ground_04",
+      "title": "Запас консервов",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "food_storage",
+        "rationing"
+      ],
+      "text": "Шесть банок с разными сроками годности. Не праздник, но голод отодвигается.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_ground_05",
+      "title": "Радиоприёмник",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "radio",
+        "information"
+      ],
+      "text": "Старый приёмник на батарейках. Ловит шум, редкие станции и надежду, что кто-то ещё передаёт сигнал.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_meme_06",
+      "title": "Резиновая уточка",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "improvisation"
+      ],
+      "text": "Жёлтая, непотопляемая, эмоционально стабильная. Единственный член группы, который точно не станет паниковать.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_meme_07",
+      "title": "Пятитомный роман в одном томе",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "paper",
+        "improvisation"
+      ],
+      "text": "Тяжёлый, непонятный и абсолютно необходимый. В крайнем случае — табуретка, в нормальном — способ забыть, что происходит за дверью.",
+      "effect": "none"
+    },
+    {
+      "id": "baggage_meme_08",
+      "title": "Праздничный костюм пингвина",
+      "type": "baggage",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "disgust",
+        "improvisation"
+      ],
+      "text": "Полный костюм с шапочкой и клювом. В бункере никто не спрашивал, зачем он здесь, но все почему-то запомнили.",
+      "effect": "none"
+    },
+    {
+      "id": "phobia_ground_01",
+      "title": "Страх насекомых",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_insects"
+      ],
+      "text": "Жужжание возле уха выводит из равновесия быстрее, чем любая угроза конца света."
+    },
+    {
+      "id": "phobia_ground_02",
+      "title": "Страх высоты",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_heights"
+      ],
+      "text": "Лестницы, антресоли и края металлических конструкций — не лучшие места для этого персонажа."
+    },
+    {
+      "id": "phobia_ground_03",
+      "title": "Страх врачей",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_medical"
+      ],
+      "text": "Даже бинт вызывает подозрение, что сейчас будет больно. Лечение воспринимается как угроза."
+    },
+    {
+      "id": "phobia_ground_04",
+      "title": "Страх одиночества",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_isolation"
+      ],
+      "text": "Оставаться одному в закрытом помещении — худший вариант развития событий."
+    },
+    {
+      "id": "phobia_ground_05",
+      "title": "Страх потери контроля",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_control"
+      ],
+      "text": "Плохо переносит ситуации, где от него ничего не зависит. А в бункере это почти все ситуации."
+    },
+    {
+      "id": "phobia_meme_06",
+      "title": "Страх клоунов",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_clowns"
+      ],
+      "text": "Белый грим, красный нос и вечная улыбка. Если в бункере найдётся костюм пингвина, это ещё не клоун, но уже тревожно."
+    },
+    {
+      "id": "phobia_meme_07",
+      "title": "Страх Wi-Fi без пароля",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_technology"
+      ],
+      "text": "Открытая сеть вызывает подозрение, что кто-то читает переписку. Даже если переписки давно нет."
+    },
+    {
+      "id": "phobia_meme_08",
+      "title": "Страх детских рисунков",
+      "type": "phobia",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "fear_creepy"
+      ],
+      "text": "Особенно если на рисунке семья, дом и чёрное солнце. Персонаж не объяснит, почему, но лучше это убрать."
+    },
+    {
+      "id": "fact_ground_01",
+      "title": "Работал в ЖЭКе",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "maintenance",
+        "repair",
+        "coordination"
+      ],
+      "text": "Закрывал заявки, спорил с жильцами и знал, где искать нужного мастера. Бункер — просто дом с очень плохим ЖЭКом."
+    },
+    {
+      "id": "fact_ground_02",
+      "title": "Вёл бухгалтерию малого бизнеса",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "inventory",
+        "logistics",
+        "coordination"
+      ],
+      "text": "Умеет считать чужие деньги, находить нестыковки и объяснять, почему «на всё хватает» — это не план."
+    },
+    {
+      "id": "fact_ground_03",
+      "title": "Работал в службе доставки",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "logistics",
+        "navigation",
+        "stamina"
+      ],
+      "text": "Знает, как быстро обойти много точек и что делать, если заказ пропал. В бункере это почти навык выживания."
+    },
+    {
+      "id": "fact_ground_04",
+      "title": "Чинил велосипеды",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "repair",
+        "mechanical",
+        "improvisation"
+      ],
+      "text": "Умеет работать с цепями, тормозами и упрямыми болтами. Не инженер, но руки помнят инструмент."
+    },
+    {
+      "id": "fact_ground_05",
+      "title": "Организовывал школьные походы",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "outdoor",
+        "coordination",
+        "rationing"
+      ],
+      "text": "Делил еду, назначал дежурных и возвращал потерявшихся. Опыт с группой, которая не хочет слушаться."
+    },
+    {
+      "id": "fact_meme_06",
+      "title": "Собирал мебель по инструкциям",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "repair",
+        "improvisation",
+        "patience"
+      ],
+      "text": "Ни один шкаф не остался с лишней деталью. Почти ни один."
+    },
+    {
+      "id": "fact_meme_07",
+      "title": "Выигрывал споры в интернете",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "communication",
+        "persuasion"
+      ],
+      "text": "Годы тренировал аргументацию в комментариях. В реальной ссоре работает хуже, но всё ещё пугающе уверенно."
+    },
+    {
+      "id": "fact_meme_08",
+      "title": "Работал аниматором в парке",
+      "type": "fact",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "communication",
+        "improvisation"
+      ],
+      "text": "Умеет улыбаться в костюме, когда жарко, тесно и никто не понимает, что происходит. Бункер — новая сцена."
+    },
+    {
+      "id": "hobby_ground_01",
+      "title": "Ремонт велосипедов",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "repair",
+        "mechanical",
+        "improvisation"
+      ],
+      "text": "Привык разбирать, чистить и собирать механизмы. Не боится испачкать руки."
+    },
+    {
+      "id": "hobby_ground_02",
+      "title": "Домашняя консервация",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "food_storage",
+        "cooking",
+        "rationing"
+      ],
+      "text": "Умеет закатывать банки и отличать нормальную крышку от той, что вздулась."
+    },
+    {
+      "id": "hobby_ground_03",
+      "title": "Настольные ролевые игры",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "coordination",
+        "improvisation",
+        "morale"
+      ],
+      "text": "Привык придумывать правила на ходу и убеждать группу, что дракон — это плохая идея."
+    },
+    {
+      "id": "hobby_ground_04",
+      "title": "Рыбалка",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "outdoor",
+        "patience",
+        "food"
+      ],
+      "text": "Много часов ожидания, немного результата и крепкие нервы. В бункере терпение пригодится."
+    },
+    {
+      "id": "hobby_ground_05",
+      "title": "3D-печать",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 2,
+      "associations": [
+        "electronics",
+        "repair",
+        "improvisation"
+      ],
+      "text": "Умеет готовить модели, чистить сопло и переделывать всё, что отклеилось от стола."
+    },
+    {
+      "id": "hobby_meme_06",
+      "title": "Коллекционирование пакетиков сахара",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "inventory",
+        "improvisation"
+      ],
+      "text": "Сотни пакетиков из разных кафе. Практической пользы немного, но коллекция точно вызовет вопросы."
+    },
+    {
+      "id": "hobby_meme_07",
+      "title": "Съёмка видео с котами",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "communication",
+        "improvisation"
+      ],
+      "text": "Умеет ждать нужный кадр часами. Котов в бункере нет, но операторские навыки остались."
+    },
+    {
+      "id": "hobby_meme_08",
+      "title": "Участие в конкурсах костюмов",
+      "type": "hobby",
+      "visibility": "hidden",
+      "tier": 1,
+      "associations": [
+        "morale",
+        "improvisation",
+        "disgust"
+      ],
+      "text": "Умеет быстро собрать костюм из того, что нашлось. В бункере это может быть и маскировкой, и причиной новых проблем."
+    }
+  ]
+}
