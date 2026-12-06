@@ -29,7 +29,7 @@ public class RoundOneResultController : NetworkBehaviour
         public int damage;
         public int deaths;
         public int totalHpLost;
-        public int eventMoraleLoss;
+        public string eventStockChanges;
         public int shortageDeaths;
         public string economyDetails;
         public string[] exiles;
@@ -301,8 +301,9 @@ public class RoundOneResultController : NetworkBehaviour
 
         RememberParticipantNames();
         int deaths = ApplyRoundDamage(damage, out int totalHpLost, out var ownerHealth);
-        int eventMoraleLoss = session.ServerRecordEconomyOutcome(
-            session.RoundHasEvent && result.Kind != BunkerEventResultKind.Success, deaths);
+        string eventStockChanges = session.ServerRecordEconomyOutcome(screen.ServerEvent,
+            screen.ServerNoAction ? -1 : screen.ServerSelectedOptionIndex,
+            result.Kind == BunkerEventResultKind.Success, deaths);
 
         var payload = new PublicResult
         {
@@ -325,7 +326,7 @@ public class RoundOneResultController : NetworkBehaviour
             damage = damage,
             deaths = deaths,
             totalHpLost = totalHpLost,
-            eventMoraleLoss = eventMoraleLoss
+            eventStockChanges = eventStockChanges
         };
 
         confirmedClientIds.Clear();
@@ -463,8 +464,8 @@ public class RoundOneResultController : NetworkBehaviour
         string context = value.noAction ? value.eventTitle :
             $"{value.eventTitle}\nВыбор группы — {value.optionText}";
         string body = value.narrative;
-        if (value.eventMoraleLoss > 0)
-            body += $"\nОбщая мораль −{value.eventMoraleLoss}.";
+        if (!string.IsNullOrEmpty(value.eventStockChanges))
+            body += $"\nЗапасы и мораль · {value.eventStockChanges}.";
         QueueOutcome(value.week, success ? "Успех" : "Провал", context, body,
             localHealthSummary, success ? SuccessAccent : FailureAccent, () =>
             {
@@ -846,8 +847,8 @@ public class RoundOneResultController : NetworkBehaviour
                 entry += $"\nПотеряно здоровья — {week.totalHpLost} HP";
             if (week.deaths > 0)
                 entry += $" · Погибло — {week.deaths}";
-            if (week.eventMoraleLoss > 0)
-                entry += $"\nМораль после события −{week.eventMoraleLoss}.";
+            if (!string.IsNullOrEmpty(week.eventStockChanges))
+                entry += $"\nИтог события · {week.eventStockChanges}.";
             if (!string.IsNullOrEmpty(week.economyDetails))
                 entry += "\n" + week.economyDetails.TrimEnd();
             if (week.exiles != null && week.exiles.Length > 0)
@@ -991,8 +992,8 @@ public class RoundOneResultController : NetworkBehaviour
         text += $"\n<color=#C2BAD9>Итог</color>\n" +
             $"<b>{value.outcome}</b>\n{value.narrative}";
 
-        if (value.eventMoraleLoss > 0)
-            text += $"\nОбщая мораль −{value.eventMoraleLoss}.";
+        if (!string.IsNullOrEmpty(value.eventStockChanges))
+            text += $"\nЗапасы и мораль · {value.eventStockChanges}.";
 
         return text + "\n\n<b>" + localHealthSummary + "</b>";
     }

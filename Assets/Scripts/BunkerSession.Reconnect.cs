@@ -121,6 +121,7 @@ public partial class BunkerSession
         var screen = GetComponent<RoundOneEventScreen>();
         screen.ServerRestoreClient(client, former, participant);
         GetComponent<ServerCardDealer>().ServerRestoreHand(client);
+        GetComponent<BunkerChatFeed>().ServerRestoreFoodUses(client);
         GetComponent<ServerInventoryController>().ServerRefreshOwnerViews();
         GetComponent<ServerPersonalTurnQueue>().ServerRestoreTurn(client);
         GetComponent<RoundOneResultController>().ServerRestoreResult(client, former, participant);

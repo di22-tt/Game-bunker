@@ -20,7 +20,8 @@ public class ServerCardDealer : NetworkBehaviour
     private readonly Dictionary<int, CardContentLoader.CardDefinition[]> serverHands = new();
     private readonly Dictionary<int, BunkerInventoryItem[]> startingItems = new();
     private readonly Dictionary<int, int> startingHp = new();
-    private readonly Dictionary<int, bool[]> consumedHealingSlots = new();
+    private readonly Dictionary<int, bool[]> consumedBaggageSlots = new();
+    private readonly HashSet<string> usedFoodItemIds = new(StringComparer.Ordinal);
     private LobbyParticipantRegistry registry;
     private BunkerSession session;
     private int preparedRevision = -1;
@@ -205,7 +206,7 @@ public class ServerCardDealer : NetworkBehaviour
             foreach (var pair in pendingItems)
             {
                 startingItems.Add(pair.Key, pair.Value);
-                consumedHealingSlots.Add(pair.Key, new bool[BunkerInventoryModel.SlotCount]);
+                consumedBaggageSlots.Add(pair.Key, new bool[BunkerInventoryModel.SlotCount]);
             }
             foreach (var pair in pendingHp) startingHp.Add(pair.Key, pair.Value);
             preparedRevision = registry.ServerRevision;
@@ -433,7 +434,7 @@ public class ServerCardDealer : NetworkBehaviour
         {
             if (!inventory.TryGetItem(participantId, slot, out var item))
                 return false;
-            if (item != null && item.IsPublic)
+            if ((item != null && item.IsPublic) || usedFoodItemIds.Contains(startingItems[participantId][slot].InstanceId))
                 publicCount++;
         }
 
@@ -470,8 +471,11 @@ public class ServerCardDealer : NetworkBehaviour
         {
             if (!model.TryGetItem(participantId, slot, out var item) || item == null || item.IsPublic) continue;
             if (item.IsHealing && (!health.TryGetHealth(participantId, out int hp) || hp >= BunkerHealthModel.MaxHp)) continue;
+            int food = session.FoodConsumableAmount(item.DefinitionId);
+            var stock = session.CurrentPublicEconomy;
+            if (food > 0 && food > stock.FoodCapacity - stock.Food) continue;
             optionCodes.Add(6 + slot);
-            optionLabels.Add((item.IsHealing ? "Использовать лечебную карту: " : "Раскрыть предмет: ") + item.Title);
+            optionLabels.Add((item.IsHealing || food > 0 ? "Использовать: " : "Раскрыть предмет: ") + item.Title);
         }
         codes = optionCodes.ToArray();
         labels = optionLabels.ToArray();
@@ -482,10 +486,10 @@ public class ServerCardDealer : NetworkBehaviour
     public bool TryRevealServerCard(int participantId, int selectionCode, out string reason)
     {
         reason = "Раскрытие недоступно.";
-        if (!ServerHandsDelivered || session == null || session.Phase != BunkerPhase.RoundOneEvent) return false;
+        if (!ServerHandsDelivered || session == null || session.IsPaused || session.Phase != BunkerPhase.RoundOneEvent) return false;
         var controller = GetComponent<ServerInventoryController>();
         if (controller == null || !controller.TryGetServerModel(out var model) ||
-            !controller.TryGetServerHealthModel(out var health)) return false;
+            !controller.TryGetServerHealthModel(out var health) || model.Week != session.CurrentWeek) return false;
         if (!health.IsAlive(participantId))
         {
             reason = "Погибший персонаж не раскрывает карты.";
@@ -534,12 +538,12 @@ public class ServerCardDealer : NetworkBehaviour
             reason = "Предмет недоступен.";
             return false;
         }
-        // Сохраняем публичное описание до расходования лечебного предмета.
         string itemId = item.DefinitionId;
         string itemTitle = item.Title;
         bool isHealing = item.IsHealing;
+        int food = session.FoodConsumableAmount(itemId);
 
-        if (!isHealing)
+        if (!isHealing && food == 0)
         {
             bool revealed = model.TryRevealItem(participantId, slot, out reason);
             if (revealed)
@@ -547,19 +551,30 @@ public class ServerCardDealer : NetworkBehaviour
             return revealed;
         }
 
-        bool success = model.TryRevealHealingItem(participantId, slot, health, out _, out _, out reason);
-        if (success)
-        {
-            if (consumedHealingSlots.TryGetValue(participantId, out var consumed))
-                consumed[slot] = true;
-            PublishRevealToFeed(participantId, itemId, itemTitle, "baggage", true);
+        bool success = isHealing
+            ? model.TryRevealHealingItem(participantId, slot, health, out _, out _, out reason)
+            : model.TryConsumeItem(participantId, slot, consumable =>
+            {
+                bool applied = session.TryApplyFoodConsumable(consumable.DefinitionId, out string failure);
+                return (applied, failure);
+            }, out _, out reason);
+        if (!success)
+            return false;
 
-            // Лечение меняет серверное HP. Карточки обновляются очередью
-            // личных ходов, а HP в TopStatusBar приходит отдельно через
-            // адресный снимок ServerInventoryController. Не ждём события.
+        consumedBaggageSlots[participantId][slot] = true;
+        if (isHealing)
+        {
+            PublishRevealToFeed(participantId, itemId, itemTitle, "baggage", true);
             controller.ServerRefreshOwnerViews();
         }
-        return success;
+        else
+        {
+            usedFoodItemIds.Add(item.InstanceId);
+            session.ServerRefreshEconomy();
+            GetComponent<BunkerChatFeed>()?.ServerPublishCardReveal(participantId, itemId, itemTitle,
+                "baggage", false, item.InstanceId, food);
+        }
+        return true;
     }
 
 
@@ -660,7 +675,7 @@ public class ServerCardDealer : NetworkBehaviour
     {
         foreach (var pair in startingItems)
         {
-            if (!consumedHealingSlots.TryGetValue(pair.Key, out var consumed)) continue;
+            if (!consumedBaggageSlots.TryGetValue(pair.Key, out var consumed)) continue;
             for (int slot = 0; slot < pair.Value.Length; slot++)
             {
                 if (consumed[slot] || !pair.Value[slot].IsHealing) continue;
@@ -696,7 +711,7 @@ public class ServerCardDealer : NetworkBehaviour
                 isBot = participant.Kind == LobbyParticipantRegistry.ParticipantKind.Bot,
                 cards = visibleCards.ToArray(),
                 inventory = visibleItems.ToArray(),
-                consumedBaggageSlots = (bool[])consumedHealingSlots[participant.ParticipantId].Clone()
+                consumedBaggageSlots = (bool[])consumedBaggageSlots[participant.ParticipantId].Clone()
             });
         }
         return result.ToArray();
@@ -761,11 +776,15 @@ public class ServerCardDealer : NetworkBehaviour
                 }
             if (!string.IsNullOrEmpty(description)) break;
         }
+        int food = session.FoodConsumableAmount(item.DefinitionId);
+        if (food > 0)
+            description += $"\nДобавляет {food} еды в общий запас. Тратит личный ход.";
         return new CardDisplayData
         {
             definitionId = item.DefinitionId, instanceId = item.InstanceId, title = item.Title,
             type = "baggage", visibility = item.IsPublic ? "public" : "hidden", tier = item.Tier,
-            text = description, inventorySlot = slot, isHealing = item.IsHealing
+            text = description, inventorySlot = slot, isHealing = item.IsHealing,
+            foodRestored = food
         };
     }
 
@@ -868,7 +887,8 @@ public class ServerCardDealer : NetworkBehaviour
         serverHands.Clear();
         startingItems.Clear();
         startingHp.Clear();
-        consumedHealingSlots.Clear();
+        consumedBaggageSlots.Clear();
+        usedFoodItemIds.Clear();
         preparedRevision = -1;
         delivered = false;
     }

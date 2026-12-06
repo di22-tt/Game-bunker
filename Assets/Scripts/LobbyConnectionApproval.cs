@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(NetworkManager))]
 public class LobbyConnectionApproval : MonoBehaviour
 {
-    private const ushort ProtocolVersion = 2;
+    private const ushort ProtocolVersion = 3;
 
     [SerializeField] private BunkerSession session;
     private readonly HashSet<ulong> admittedClients = new();

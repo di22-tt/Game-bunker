@@ -85,6 +85,26 @@ public partial class BunkerSession
         PublishEconomy(survivors);
     }
 
+    internal int FoodConsumableAmount(string definitionId) =>
+        WeeklyEconomyEnabled && economyConfig.TryGetFoodConsumableAmount(definitionId, out int amount) ? amount : 0;
+
+    internal bool TryApplyFoodConsumable(string definitionId, out string reason)
+    {
+        if (!IsServer || IsPaused || !WeeklyEconomyEnabled)
+        {
+            reason = "Расходник сейчас недоступен.";
+            return false;
+        }
+        return economyModel.TryApplyFoodConsumable(definitionId, out reason);
+    }
+
+    internal bool FoodShortageForecast()
+    {
+        var stock = CurrentPublicEconomy;
+        int weeks = CurrentWeek < TotalWeeks ? 2 : 1;
+        return stock.Food < stock.WeeklyFood * weeks;
+    }
+
     internal void ServerRefreshEconomy()
     {
         if (!IsSpawned || !IsServer || economyModel == null)

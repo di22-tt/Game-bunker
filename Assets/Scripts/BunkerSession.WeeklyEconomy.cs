@@ -51,19 +51,31 @@ public partial class BunkerSession
         settledEconomy = null;
     }
 
-    internal int ServerRecordEconomyOutcome(bool failed, int deaths)
+    internal (int Food, int Water, int Morale) PreviewEventEffects(RoundEventDefinition definition, int index, bool success) =>
+        WeeklyEconomyEnabled ? RoundEventEffects.Resolve(definition, index, success, economyConfig.EventFailureMoraleLoss) : default;
+
+    internal string ServerRecordEconomyOutcome(RoundEventDefinition definition, int index, bool success, int deaths)
     {
         if (!WeeklyEconomyEnabled || !IsSpawned || !IsServer || IsPaused ||
             Phase != BunkerPhase.RoundOneEvent || economyOutcomeWeek == CurrentWeek)
-            return 0;
+            return "";
 
         economyOutcomeWeek = CurrentWeek;
-        int before = economyModel.Current.Morale;
-        if (failed)
-            DecreaseMorale(economyConfig.EventFailureMoraleLoss);
+        var before = economyModel.Current;
+        var effect = PreviewEventEffects(definition, index, success);
+        economyModel.ApplyResourceChange(effect.Food, effect.Water, effect.Morale);
         ApplyFirstDeathPenalty(deaths);
+        var after = economyModel.Current;
         ServerRefreshEconomy();
-        return before - economyModel.Current.Morale;
+        return RoundEventEffects.Describe((after.Food - before.Food, after.Water - before.Water, after.Morale - before.Morale));
+    }
+
+    internal void ServerUseCalmWeekFallback()
+    {
+        if (!IsServer || Phase != BunkerPhase.RoundOneEvent)
+            return;
+        roundHasEvent.Value = false;
+        roundEventDamageRoll.Value = 0;
     }
 
     internal bool TrySettleWeeklyEconomy(LobbyParticipantRegistry.ParticipantRecord[] records,

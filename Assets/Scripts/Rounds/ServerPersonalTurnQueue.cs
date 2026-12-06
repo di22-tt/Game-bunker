@@ -486,79 +486,65 @@ public class ServerPersonalTurnQueue : NetworkBehaviour
         if (!dealer.TryGetRevealOptions(
                 participantId, out int[] codes, out _))
         {
-            throw new InvalidOperationException(
-                "Не удалось получить допустимые действия бота.");
-        }
-
-        var characteristics = new List<int>();
-
-        foreach (int code in codes)
-        {
-            if (code >= 0 && code < 6)
-                characteristics.Add(code);
-        }
-
-        if (characteristics.Count > 0)
-        {
-            int code = characteristics[
-                UnityEngine.Random.Range(0, characteristics.Count)];
-
-            if (!dealer.TryRevealServerCard(
-                    participantId, code, out string revealReason))
-            {
-                throw new InvalidOperationException(
-                    "Действие бота отклонено: " + revealReason);
-            }
-
-            Debug.Log(
-                $"Бот #{participantId}: раскрыл характеристику, код {code}.",
-                this);
-
-            return;
-        }
-
-        RevealFromAvailableOrFinish(participantId, codes);
-    }
-
-    private void AutoReveal(int participantId)
-    {
-        if (!CanAct(participantId))
-            return;
-
-        if (!dealer.TryGetRevealOptions(
-                participantId, out int[] codes, out _))
-        {
-            throw new InvalidOperationException(
-                "Не удалось получить карты для тайм-аута.");
-        }
-
-        RevealFromAvailableOrFinish(participantId, codes);
-    }
-
-    private void RevealFromAvailableOrFinish(
-        int participantId,
-        int[] codes)
-    {
-        if (codes.Length == 0)
-        {
             FinishWithoutReveal(participantId);
             return;
         }
 
-        int selected = codes[
-            UnityEngine.Random.Range(0, codes.Length)];
-
-        if (!dealer.TryRevealServerCard(
-                participantId, selected, out string reason))
+        var characteristics = new List<int>();
+        var ordinaryItems = new List<int>();
+        var healing = new List<int>();
+        int food = -1;
+        foreach (int code in codes)
         {
-            throw new InvalidOperationException(
-                "Автоматическое раскрытие отклонено: " + reason);
+            if (code < 6)
+            {
+                characteristics.Add(code);
+                continue;
+            }
+            model.TryGetItem(participantId, code - 6, out var item);
+            if (session.FoodConsumableAmount(item.DefinitionId) > 0)
+            {
+                if (food < 0)
+                    food = code;
+            }
+            else if (item.IsHealing)
+                healing.Add(code);
+            else
+                ordinaryItems.Add(code);
         }
 
-        Debug.Log(
-            $"Бот #{participantId}: автоматическое раскрытие, " +
-            $"код {selected}.",
-            this);
+        if (food >= 0 && session.FoodShortageForecast() && dealer.TryRevealServerCard(participantId, food, out _))
+            return;
+
+        ordinaryItems.AddRange(healing);
+        RevealFromAvailableOrFinish(participantId, characteristics.Count > 0 ? characteristics : ordinaryItems);
+    }
+
+    private void AutoReveal(int participantId)
+    {
+        if (!CanAct(participantId) || !dealer.TryGetRevealOptions(participantId, out int[] codes, out _))
+            return;
+
+        var automatic = new List<int>(codes.Length);
+        foreach (int code in codes)
+        {
+            if (code < 6 || (model.TryGetItem(participantId, code - 6, out var item) &&
+                session.FoodConsumableAmount(item.DefinitionId) == 0))
+                automatic.Add(code);
+        }
+        RevealFromAvailableOrFinish(participantId, automatic);
+    }
+
+    private void RevealFromAvailableOrFinish(int participantId, List<int> codes)
+    {
+        if (codes.Count > 0)
+        {
+            int selected = codes[UnityEngine.Random.Range(0, codes.Count)];
+            if (dealer.TryRevealServerCard(participantId, selected, out string reason))
+                return;
+            Debug.LogWarning($"Автоматическое действие отклонено: {reason}", this);
+        }
+        FinishWithoutReveal(participantId);
     }
 
     private void FinishWithoutReveal(int participantId)
@@ -640,11 +626,15 @@ public class ServerPersonalTurnQueue : NetworkBehaviour
             }
         }
 
-        if (!dealer.TryRevealServerCard(
-                participantId, selectionCode, out _))
+        if (!dealer.TryRevealServerCard(participantId, selectionCode, out string reason))
         {
-            SendRevealResult(sender, requestedGeneration, false,
-                "Сервер отклонил раскрытие карты.");
+            SendRevealResult(sender, requestedGeneration, false, reason);
+            if (dealer.TryGetRevealOptions(participantId, out int[] remaining, out _) && remaining.Length == 0)
+            {
+                FinishWithoutReveal(participantId);
+                CloseTurn();
+                AdvanceQueue();
+            }
             return;
         }
 
