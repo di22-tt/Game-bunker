@@ -1,0 +1,64 @@
+{
+  "foodCapacity": 64,
+  "waterCapacity": 64,
+  "moraleCapacity": 100,
+  "startingFood": 36,
+  "startingWater": 40,
+  "startingMorale": 70,
+  "startingFoodReserves": 2,
+  "startingWaterReserves": 2,
+  "foodPerSurvivor": 1,
+  "waterPerSurvivor": 1,
+  "moraleLossPerMissingFood": 3,
+  "foodShortageDamage": 1,
+  "minorWaterShortageDamage": 1,
+  "majorWaterShortageDamage": 2,
+  "maxShortageDamage": 2,
+  "foodReserveAmount": 8,
+  "waterReserveAmount": 8,
+  "reserveMoraleCost": 12,
+  "specialistReserveMoraleCost": 6,
+  "restMoraleThreshold": 70,
+  "restMoraleGain": 12,
+  "restItemMoraleGain": 15,
+  "restSpecialistMoraleGain": 18,
+  "supplyVoteSeconds": 20,
+  "eventFailureMoraleLoss": 8,
+  "firstDeathMoraleLoss": 8,
+  "foodSpecialistCardIds": [
+    "profession_test_05",
+    "profession_meme_08",
+    "fact_test_05",
+    "fact_test_06",
+    "fact_ground_05",
+    "hobby_test_04",
+    "hobby_ground_02"
+  ],
+  "waterSpecialistCardIds": [
+    "profession_ground_01",
+    "fact_test_01",
+    "fact_ground_01"
+  ],
+  "restSpecialistCardIds": [
+    "profession_ground_05",
+    "profession_meme_06",
+    "profession_meme_07",
+    "fact_meme_08",
+    "hobby_ground_03",
+    "hobby_meme_08"
+  ],
+  "restItemCardIds": [
+    "baggage_meme_06",
+    "baggage_meme_07",
+    "baggage_meme_08"
+  ],
+  "consumables": [
+    { "cardId": "baggage_ground_04", "effect": "restoreFood", "amount": 4 }
+  ],
+  "phobiaPenaltiesEnabled": false,
+  "phobiaPenalties": [
+    { "cardId": "phobia_test_03", "morale": 2 },
+    { "cardId": "phobia_ground_04", "morale": 2, "onlyWhenAlone": true },
+    { "cardId": "phobia_ground_05", "morale": 1 }
+  ]
+}
